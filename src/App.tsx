@@ -6,12 +6,13 @@ type Screen = 'home' | 'place' | 'diary' | 'surprise' | 'reasons' | 'music' | 'l
 const startDate = new Date('2026-06-08T00:00:00')
 const journeyStepCount = 6
 const gatePasswords = ['нельсон', 'нельсан']
-const musicTrack = { title: 'Down On You', artist: 'Tokio Hotel', src: '/music/down-on-you.mp3' }
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
+const musicTrack = { title: 'Down On You', artist: 'Tokio Hotel', src: publicAsset('/music/down-on-you.mp3') }
 const musicMoments = [
-  { photo: '/photos/music-track-01.jpg', caption: 'Тихая прогулка, которую хочется запомнить' },
-  { photo: '/photos/music-track-02.jpg', caption: 'Ты и твоё отражение — мой любимый кадр' },
-  { photo: '/photos/music-track-03.jpg', caption: 'Тёплый взгляд из-под локонов' },
-  { photo: '/photos/music-track-04.jpg', caption: 'Та самая красивая фотка ♡' },
+  { photo: publicAsset('/photos/music-track-01.jpg'), caption: 'Тихая прогулка, которую хочется запомнить' },
+  { photo: publicAsset('/photos/music-track-02.jpg'), caption: 'Ты и твоё отражение — мой любимый кадр' },
+  { photo: publicAsset('/photos/music-track-03.jpg'), caption: 'Тёплый взгляд из-под локонов' },
+  { photo: publicAsset('/photos/music-track-04.jpg'), caption: 'Та самая красивая фотка ♡' },
 ]
 const loveReasons = [
   'За твою улыбку.',
@@ -116,12 +117,12 @@ const loveReasons = [
   'За то, что ты есть в моей жизни.',
 ]
 const diaryPages = [
-  { date: 'самое начало', emoji: '🌷', prompt: 'Наше первое фото', caption: 'Наша первая страничка', note: 'С этого кадра начинается наша маленькая коллекция воспоминаний. ♡', sticker: '✿', tone: '', photo: '/photos/first.jpg' },
-  { date: 'один из любимых дней', emoji: '📸', prompt: 'Добавим ваш снимок', caption: 'Тот самый момент', note: 'Есть моменты, которые хочется поставить на паузу и прожить ещё раз.', sticker: '♡', tone: 'lavender', tilt: true, photo: '/photos/second.jpg', portrait: true },
-  { date: 'наши маленькие радости', emoji: '🧸', prompt: 'Здесь будет ещё фото', caption: 'Улыбка, которую люблю', note: 'Самые обычные дни становятся особенными, когда мы вместе.', sticker: '✧', tone: 'peach', photo: '/photos/third.png' },
-  { date: 'наши полгода', emoji: '💗', prompt: 'Фото наших полугода', caption: 'Шесть месяцев нас', note: 'Это только одна из первых глав. Продолжение обязательно будет…', sticker: '♥', tone: 'rose', tilt: true, photo: '/photos/fourth.jpg' },
-  { date: 'наши прогулки', emoji: '🌿', prompt: 'Здесь будет ещё фото', caption: 'Наши маленькие приключения', note: 'С тобой даже знакомые улицы каждый раз становятся особенными.', sticker: '✦', tone: 'lavender', photo: '/photos/fifth.jpg' },
-  { date: 'и ещё много впереди', emoji: '💌', prompt: 'Добавим новое воспоминание', caption: 'Продолжение нашей истории', note: 'Пусть впереди будет ещё много поводов улыбаться и держать друг друга за руку.', sticker: '♡', tone: 'rose', tilt: true, photo: '/photos/sixth.jpg' },
+  { date: 'самое начало', emoji: '🌷', prompt: 'Наше первое фото', caption: 'Наша первая страничка', note: 'С этого кадра начинается наша маленькая коллекция воспоминаний. ♡', sticker: '✿', tone: '', photo: publicAsset('/photos/first.jpg') },
+  { date: 'один из любимых дней', emoji: '📸', prompt: 'Добавим ваш снимок', caption: 'Тот самый момент', note: 'Есть моменты, которые хочется поставить на паузу и прожить ещё раз.', sticker: '♡', tone: 'lavender', tilt: true, photo: publicAsset('/photos/second.jpg'), portrait: true },
+  { date: 'наши маленькие радости', emoji: '🧸', prompt: 'Здесь будет ещё фото', caption: 'Улыбка, которую люблю', note: 'Самые обычные дни становятся особенными, когда мы вместе.', sticker: '✧', tone: 'peach', photo: publicAsset('/photos/third.png') },
+  { date: 'наши полгода', emoji: '💗', prompt: 'Фото наших полугода', caption: 'Шесть месяцев нас', note: 'Это только одна из первых глав. Продолжение обязательно будет…', sticker: '♥', tone: 'rose', tilt: true, photo: publicAsset('/photos/fourth.jpg') },
+  { date: 'наши прогулки', emoji: '🌿', prompt: 'Здесь будет ещё фото', caption: 'Наши маленькие приключения', note: 'С тобой даже знакомые улицы каждый раз становятся особенными.', sticker: '✦', tone: 'lavender', photo: publicAsset('/photos/fifth.jpg') },
+  { date: 'и ещё много впереди', emoji: '💌', prompt: 'Добавим новое воспоминание', caption: 'Продолжение нашей истории', note: 'Пусть впереди будет ещё много поводов улыбаться и держать друг друга за руку.', sticker: '♡', tone: 'rose', tilt: true, photo: publicAsset('/photos/sixth.jpg') },
 ]
 const cosmicStars = Array.from({ length: 110 }, (_, i) => ({
   left: `${(i * 37) % 97 + 1}%`,
